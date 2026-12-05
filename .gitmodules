@@ -1,0 +1,3 @@
+[submodule "vendor/BlueRetro"]
+	path = vendor/BlueRetro
+	url = https://github.com/darthcloud/BlueRetro.git
