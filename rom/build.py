@@ -41,7 +41,7 @@ def link(obj):
  nib=bytes.fromhex('222f000451c9fffe13fc000000a10003720c51c9fffe7000103900a100030200000f721b51c9fffe13fc004000a100034e75')
  rom[0x280:0x280+len(nib)]=nib
  def field(off,n,t):rom[off:off+n]=t.encode('ascii').ljust(n,b' ')
- field(0x100,16,'SEGA MEGA DRIVE');field(0x110,16,'(C)SF 2026.DEC');field(0x120,48,'SILICON SYNAPSE SSYN-005');field(0x150,48,'SILICON SYNAPSE SSYN-005');field(0x180,14,'GM 00000000-00');field(0x190,16,'J');field(0x1f0,16,'JUE')
+ field(0x100,16,'SEGA MEGA DRIVE');field(0x110,16,'(C)SF 2026.DEC');field(0x120,48,'SILICON SYNAPSE SSYN-005B');field(0x150,48,'SILICON SYNAPSE SSYN-005B');field(0x180,14,'GM 00000000-00');field(0x190,16,'J');field(0x1f0,16,'JUE')
  rom.extend(bytes((-len(rom))%0x4000));s.pack_into('>IIII',rom,0x1a0,0,len(rom)-1,0xff0000,0xffffff)
  s.pack_into('>H',rom,0x18e,sum(v[0] for v in s.iter_unpack('>H',rom[0x200:]))&0xffff)
  print(f'Linked {count} relocations, boot=0x{boot:x}, text={sh[names.index(".text")][5]} bytes')
@@ -49,8 +49,8 @@ def link(obj):
 
 def main():
  out=R/'build';out.mkdir(exist_ok=True);c=out/'all.c';c.write_text((R/'diag.c').read_text()+(R/'font.c').read_text());ir=out/'diag.ll';obj=out/'diag.o'
- sp.run(['clang','--target=m68k-none-elf','-Oz','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-jump-tables','-S','-emit-llvm',str(c),'-o',str(ir)],check=True)
+ sp.run(['clang','--target=m68k-none-elf','-O0','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-jump-tables','-S','-emit-llvm',str(c),'-o',str(ir)],check=True)
  sp.run([sys.executable,str(R/'llvm68.py'),str(ir),str(obj)],check=True)
- rom=link(obj);p=R/'Silicon-Synapse-SSYN-005.bin';p.write_bytes(rom)
+ rom=link(obj);p=R/'Silicon-Synapse-SSYN-005B.bin';p.write_bytes(rom)
  print(len(rom),hashlib.sha256(rom).hexdigest(),p)
 if __name__=='__main__':main()
