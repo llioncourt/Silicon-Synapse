@@ -21,3 +21,7 @@ Boot, keyboard navigation and no-Synapse error verified in PicoDrive. ESP32 buil
 ## SSYN-005C — build recovery (blocked)
 
 [Windows build kit](dev/windows/README.md) · [Actual results and OTA audit gates](docs/SSYN-005C.md). Exact ESP-IDF pin identified; host auditor tested. ESP32 builds remain blocked by network/toolchain availability. No firmware delivered.
+
+### SSYN-005C — MD Edition build success
+
+[Verified Windows target build and memory audit](docs/validation/005C-md-build-success.md). Baseline and experimental ESP32 app both compiled; 15,022 bytes IRAM margin, 14,320 bytes OTA slot margin. Hardware, runtime and cacheless execution validation pending. Do not flash unknown hardware.
