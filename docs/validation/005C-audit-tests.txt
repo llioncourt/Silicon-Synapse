@@ -1,0 +1,13 @@
+test_corruption (test_driver.AuditTests.test_corruption) ... ok
+test_missing_md5 (test_driver.AuditTests.test_missing_md5) ... ok
+test_original_layout (test_driver.AuditTests.test_original_layout) ... ok
+test_size (test_driver.AuditTests.test_size) ... ok
+test_wrong_layout_with_valid_md5 (test_driver.AuditTests.test_wrong_layout_with_valid_md5) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK
+Synthetic fixtures only, not compiled firmware:
+BlueRetro.bin: 1048576 bytes; OTA capacity 1048576; margin 0; SHA256 10659d76664eed50eb257dc3f2bbbd7a6927affe46488344c75cf49ec5832af9
+BlueRetro.bin: 1048577 bytes; OTA capacity 1048576; margin -1; SHA256 7707f15c8c972796093da3db6a0d82bdcc6f1685a2f6feca4165070ffc14bdc2

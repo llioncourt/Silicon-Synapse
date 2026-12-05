@@ -17,3 +17,7 @@ Clone recursively; run make test and make test-net for host tests. Build diagnos
 [Revised diagnostic ROM (16 KiB)](rom/Silicon-Synapse-SSYN-005B.bin) · [Independent PicoDrive results and real captures](docs/SSYN-005B.md).
 
 Boot, keyboard navigation and no-Synapse error verified in PicoDrive. ESP32 build and positive physical communication remain pending. Original SSYN-005 binary retained for comparison.
+
+## SSYN-005C — build recovery (blocked)
+
+[Windows build kit](dev/windows/README.md) · [Actual results and OTA audit gates](docs/SSYN-005C.md). Exact ESP-IDF pin identified; host auditor tested. ESP32 builds remain blocked by network/toolchain availability. No firmware delivered.

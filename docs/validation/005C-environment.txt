@@ -1,0 +1,8 @@
+Actual tool output, selected lines:
+idf.py: command not found
+xtensa-esp-elf-gcc: command not found
+docker: command not found
+fatal: unable to access 'https://github.com/llioncourt/Silicon-Synapse.git/': Could not resolve host: github.com
+BLOCKED: Command failed: Synapse-clone.log (exit 128)
+curl: (6) Could not resolve host: ghcr.io
+Build driver stopped before compilation: missing workspace/Synapse checkout (git rev-parse exit 128).
