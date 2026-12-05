@@ -1,0 +1,98 @@
+{
+  "model": "JS timing/CRC reference; not target ESP32 firmware",
+  "checks": {
+    "original_rejected": true,
+    "corrected_ping": true,
+    "corrected_caps": true,
+    "corrected_status": true,
+    "absent_adapter": true,
+    "corrupt_response_crc": true,
+    "wrong_response_sequence": true,
+    "completed_sessions": true
+  },
+  "old": [
+    {
+      "magic": "accepted",
+      "t": 2718301
+    },
+    {
+      "abort": "RX gap",
+      "phase": "RX",
+      "dt": 5118,
+      "bytes": [
+        90,
+        165,
+        254,
+        254,
+        254,
+        254,
+        172,
+        92,
+        129
+      ],
+      "bit": 0
+    }
+  ],
+  "positive": [
+    {
+      "seq": 1,
+      "error": 0,
+      "flags": 0,
+      "op": 1,
+      "result": 0,
+      "busy": 0,
+      "key": 95
+    },
+    {
+      "seq": 2,
+      "error": 0,
+      "flags": 0,
+      "op": 2,
+      "result": 2,
+      "busy": 0,
+      "key": 96
+    },
+    {
+      "seq": 3,
+      "error": 0,
+      "flags": 65,
+      "op": 3,
+      "result": 0,
+      "busy": 0,
+      "key": 97
+    }
+  ],
+  "absent": [
+    {
+      "seq": 1,
+      "error": 1,
+      "flags": 0,
+      "op": 1,
+      "result": 0,
+      "busy": 0,
+      "key": 95
+    }
+  ],
+  "crc": [
+    {
+      "seq": 1,
+      "error": 3,
+      "flags": 0,
+      "op": 1,
+      "result": 0,
+      "busy": 0,
+      "key": 95
+    }
+  ],
+  "sequence": [
+    {
+      "seq": 1,
+      "error": 4,
+      "flags": 0,
+      "op": 1,
+      "result": 0,
+      "busy": 0,
+      "key": 95
+    }
+  ]
+}
