@@ -1,0 +1,147 @@
+diff --git a/main/wired/wired_bare.c b/main/wired/wired_bare.c
+--- a/main/wired/wired_bare.c
++++ b/main/wired/wired_bare.c
+@@ -54,70 +54,17 @@
+     "SEA Board",
+ };
+ 
+-static const wired_init_t wired_init[WIRED_MAX] = {
+-    NULL, /* WIRED_AUTO */
+-    NULL, /* PARALLEL_1P */
+-    NULL, /* PARALLEL_2P */
+-    npiso_init, /* NES */
+-    pce_io_init, /* PCE */
+-    sega_io_init, /* GENESIS */
+-    snes_spi_init, /* SNES */
+-    cdi_uart_init, /* CDI */
+-    NULL, /* CD32 */
+-    real_spi_init, /* REAL_3DO */
+-    jag_io_init, /* JAGUAR */
+-    ps_spi_init, /* PSX */
+-    sega_io_init, /* SATURN */
+-    pcfx_spi_init, /* PCFX */
+-    jvs_init, /* JVS */
+-    nsi_init, /* N64 */
+-    maple_init, /* DC */
+-    ps_spi_init, /* PS2 */
+-    nsi_init, /* GC */
+-    wii_i2c_init, /* WII_EXT */
+-    npiso_init, /* VB */
+-    NULL, /* PARALLEL_1P_OD */
+-    NULL, /* PARALLEL_2P_OD */
+-    NULL, /* SEA_BOARD */
+-};
+-
+-static const wired_port_cfg_t wired_port_cfg[WIRED_MAX] = {
+-    NULL, /* WIRED_AUTO */
+-    NULL, /* PARALLEL_1P */
+-    NULL, /* PARALLEL_2P */
+-    NULL, /* NES */
+-    NULL, /* PCE */
+-    NULL, /* GENESIS */
+-    NULL, /* SNES */
+-    NULL, /* CDI */
+-    NULL, /* CD32 */
+-    NULL, /* REAL_3DO */
+-    NULL, /* JAGUAR */
+-    ps_spi_port_cfg, /* PSX */
+-    NULL, /* SATURN */
+-    NULL, /* PCFX */
+-    NULL, /* JVS */
+-    nsi_port_cfg, /* N64 */
+-    maple_port_cfg, /* DC */
+-    ps_spi_port_cfg, /* PS2 */
+-    nsi_port_cfg, /* GC */
+-    wii_i2c_port_cfg, /* WII_EXT */
+-    NULL, /* VB */
+-    NULL, /* PARALLEL_1P_OD */
+-    NULL, /* PARALLEL_2P_OD */
+-    NULL, /* SEA_BOARD */
+-};
+-
+-void wired_bare_init(uint32_t package) {
+-    if (wired_init[wired_adapter.system_id]) {
+-        wired_init[wired_adapter.system_id](package);
+-    }
+-}
+-
+-void wired_bare_port_cfg(uint16_t mask) {
+-    if (wired_port_cfg[wired_adapter.system_id]) {
+-        wired_port_cfg[wired_adapter.system_id](mask);
+-    }
++/* Silicon Synapse MD Edition: only the Genesis physical driver is reachable.
++ * Leave all timing-critical routines, GPIO setup and noflash placement intact. */
++void wired_bare_init(uint32_t package) {
++    if (wired_adapter.system_id == GENESIS) {
++        sega_io_init(package);
++    }
++}
++
++void wired_bare_port_cfg(uint16_t mask) {
++    /* Original GENESIS dispatch has no port_cfg callback. */
++    (void)mask;
+ }
+ 
+ const char *wired_get_sys_name(void) {
+diff --git a/main/wired/wired_rtos.c b/main/wired/wired_rtos.c
+--- a/main/wired/wired_rtos.c
++++ b/main/wired/wired_rtos.c
+@@ -11,36 +11,6 @@
+ 
+ typedef void (*wired_init_t)(void);
+ 
+-static const wired_init_t wired_init[WIRED_MAX] = {
+-    NULL, /* WIRED_AUTO */
+-    parallel_io_init, /* PARALLEL_1P */
+-    parallel_io_init, /* PARALLEL_2P */
+-    NULL, /* NES */
+-    NULL, /* PCE */
+-    NULL, /* GENESIS */
+-    NULL, /* SNES */
+-    NULL, /* CDI */
+-    NULL, /* CD32 */
+-    NULL, /* REAL_3DO */
+-    NULL, /* JAGUAR */
+-    NULL, /* PSX */
+-    NULL, /* SATURN */
+-    NULL, /* PCFX */
+-    NULL, /* JVS */
+-    NULL, /* N64 */
+-    NULL, /* DC */
+-    NULL, /* PS2 */
+-    NULL, /* GC */
+-    NULL, /* WII_EXT */
+-    NULL, /* VB */
+-    parallel_io_init, /* PARALLEL_1P_OD */
+-    parallel_io_init, /* PARALLEL_2P_OD */
+-    sea_init, /* SEA_BOARD */
+-};
+-
+-void wired_rtos_init(void) {
+-    if (wired_init[wired_adapter.system_id]) {
+-        wired_init[wired_adapter.system_id]();
+-    }
+-}
+-
++/* Original GENESIS dispatch has no RTOS-side wired driver. */
++void wired_rtos_init(void) {
++}
+diff --git a/main/main.c b/main/main.c
+--- a/main/main.c
++++ b/main/main.c
+@@ -56,10 +56,11 @@
+         delay_us(1000);
+     }
+ 
+-    if (config.global_cfg.system_cfg < WIRED_MAX && config.global_cfg.system_cfg != WIRED_AUTO) {
+-        wired_adapter.system_id = config.global_cfg.system_cfg;
+-        ets_printf("# Config override system : %d: %s\n", wired_adapter.system_id, wired_get_sys_name());
+-    }
++    /* MD-only image: stored system overrides cannot activate another console. */
++    if (config.global_cfg.system_cfg != WIRED_AUTO && config.global_cfg.system_cfg != GENESIS) {
++        ets_printf("# Synapse MD: ignoring non-Genesis system override\n");
++    }
++    wired_adapter.system_id = GENESIS;
+ 
+     for (uint32_t i = 0; i < WIRED_MAX_DEV; i++) {
+         adapter_init_buffer(i);
