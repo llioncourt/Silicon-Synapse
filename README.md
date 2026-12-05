@@ -7,6 +7,7 @@ Project Frankenstein is the historical prototype name. Synapse is an experimenta
 - SSYN-001: pinned BlueRetro and framed protocol ([upstream](docs/UPSTREAM.md)).
 - SSYN-002: experimental TH transport ([specification](docs/MD_TRANSPORT.md)).
 - SSYN-003: opt-in SEGA driver overlay ([details](docs/SSYN-003.md)).
-- SSYN-004: Wi-Fi source candidate, single-slot inter-core mailbox, persistent provisioning and read-only local discovery ([details and tests](docs/SSYN-004.md)). Target build and hardware validation pending.
+- SSYN-004: Wi-Fi source candidate, mailbox and persistent provisioning ([details](docs/SSYN-004.md)); ESP32 build pending.
+- SSYN-005: [native diagnostic ROM](rom/Silicon-Synapse-SSYN-005.bin), [source, build and verification notes](docs/SSYN-005.md). Real compiled binary, emulator boot and physical verification pending.
 
-Clone recursively; run make test for previous suites, make test-net for new host tests. Wi-Fi staging is explicitly opt-in via tools/integrate_wifi.py. No automatic workflows or flashable firmware. Never flash an unverified hardware revision.
+Clone recursively; run make test and make test-net for host tests. Build diagnostic ROM with python3 rom/build.py. No automatic workflows. Never flash an unverified hardware revision.
