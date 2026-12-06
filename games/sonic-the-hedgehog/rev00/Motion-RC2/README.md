@@ -1,0 +1,9 @@
+# Sonic — Silicon Sense Native Motion RC2 (experimental)
+
+Candidate, not a validated Windows or physical-hardware release. Requires the existing pinned FIX7 local build, not the unvalidated integration branch. Apply the IPS to your own matching Sonic REV00 ROM (see motion-manifest.json). Copy your own controller settings to settings-sense-motion.bml. The commercial ROM, private mapping and raw owner sensor capture are deliberately excluded.
+
+A read-only Windows sensor provider feeds a local temporary shared-memory mapping. The virtual adapter filters genuine gyro and accelerometer data and answers a separate fast TH handshake, with CRC8 and invalid/stale handling. The 68000 hook computes the applied angle delta inside the game; no keyboard injection, Lua, host game-RAM access or overwrite of the original rotation speed. Original rumble commands remain unchanged. Keep the Ally neutral upon entering Special Stage. Axis direction and calibration still require live verification.
+
+Local validation: exact REV00, IPS roundtrip, 255 signed tilt values and seven fallback cases each in PAL and NTSC; all ten RC1 rumble sites through the extended bridge; compiled C++ filter replay of 256 actual owner samples, all valid; maximum modeled motion overhead 1.398 ms. These are instruction-subset/model and Linux host tests, not full-emulator or Windows tests. The original sensor capture yielded 21.3 paired samples/s, configured at 16 ms. Native motion needs Windows compilation, real sensor-provider runtime and actual Special Stage validation. Do not claim physical DB9 firmware support.
+
+Use BUILD_MOTION.bat in the existing FIX7 project only after reconstructing the RC2 ROM and supplying your own settings. It applies a temporary local patch, builds incrementally, checks the existing rumble trace with the new binary, and preserves the known-working ares_sf_windows executable. No automated workflow changes or dispatches.

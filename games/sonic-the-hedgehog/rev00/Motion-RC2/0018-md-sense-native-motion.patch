@@ -1,0 +1,183 @@
+diff --git a/ares/md/controller/sf-synapse/bridge.hpp b/ares/md/controller/sf-synapse/bridge.hpp
+--- a/ares/md/controller/sf-synapse/bridge.hpp
++++ b/ares/md/controller/sf-synapse/bridge.hpp
+@@ -1,15 +1,17 @@
+ #pragma once
+ #include "transport/md_link.h"
++#include "motion.hpp"
+ 
+ namespace sf_synapse {
+ struct Bridge {
+   md_link link{};
++  MotionLink motion;
+   int nibble = -1;
+   bool armed = false;
+-  void reset() { link = {}; nibble = -1; armed = false; }
++  void reset() { link = {}; nibble = -1; armed = false; motion.reset(); }
+   int update(bool thOutput, bool high, uint32_t now, const sn_backend& backend) {
+     if(!thOutput) { reset(); return -1; }
+-    if(!armed) { md_init(&link, 1, high, now); armed = true; return -1; }
++    if(!armed) { md_init(&link, 1, high, now); armed = true; if(motion_enabled()) motion.update(high, now, true, motion_sample); return -1; }
+     if(md_tick(&link, now).action == MD_PAD) nibble = -1;
+     if(high != bool(link.high)) {
+       auto r = md_edge(&link, high, now);
+@@ -17,6 +19,10 @@
+       if(r.action == MD_NIBBLE) nibble = r.nibble;
+       if(link.phase == MD_WAIT && !md_service(&link, &backend, now)) { md_abort(&link); nibble = -1; }
+     }
++    if(motion_enabled()) {
++      int m = motion.update(high, now, link.phase == MD_LEGACY, motion_sample);
++      if(m >= 0) return m;
++    }
+     return !high ? nibble : -1;
+   }
+ };
+diff --git a/ares/md/controller/sf-synapse/xinput.cpp b/ares/md/controller/sf-synapse/xinput.cpp
+--- a/ares/md/controller/sf-synapse/xinput.cpp
++++ b/ares/md/controller/sf-synapse/xinput.cpp
+@@ -48,3 +48,52 @@
+ #endif
+ }
+ }
++
++#include "motion.hpp"
++#include <cstdlib>
++#include <cstring>
++#include <cstdio>
++namespace sf_synapse {
++bool motion_enabled() {
++  static const bool enabled=[] {
++    const char* v=std::getenv("ARES_SENSE_MOTION_MAP");
++    const char* trace=std::getenv("ARES_SYNAPSE_TRACE_ONLY");
++    return v&&*v&&!(trace&&std::strcmp(trace,"1")==0);
++  }();
++  return enabled;
++}
++int motion_sample() {
++#if defined(_WIN32)
++  // Read-only local session mapping from the actual Windows sensor provider.
++  // The emulated CPU never waits on WinRT or on the provider process.
++  struct Reader {
++    HANDLE mapping=nullptr;
++    volatile const LONG* view=nullptr;
++    TiltFilter filter;
++    unsigned requests=0,valid=0;
++    int report(int sample){
++      ++requests;if(sample!=motion_invalid)++valid;
++      if(requests==1||requests%120==0)std::fprintf(stderr,"[Sense Native Motion] queries=%u valid=%u sample=%d\n",requests,valid,sample);
++      return sample;
++    }
++    ~Reader(){if(view)UnmapViewOfFile(const_cast<const LONG*>(view));if(mapping)CloseHandle(mapping);}
++  };
++  static Reader r;
++  if(!motion_enabled())return motion_invalid;
++  if(!r.view){
++    if(!r.mapping)r.mapping=OpenFileMappingA(FILE_MAP_READ,FALSE,std::getenv("ARES_SENSE_MOTION_MAP"));
++    if(!r.mapping)return r.report(motion_invalid);
++    r.view=static_cast<volatile const LONG*>(MapViewOfFile(r.mapping,FILE_MAP_READ,0,0,32));
++    if(!r.view){CloseHandle(r.mapping);r.mapping=nullptr;return r.report(motion_invalid);}
++  }
++  LONG words[8]; LONG seq=r.view[0];if(!seq||(seq&1))return r.report(motion_invalid);
++  MemoryBarrier();for(unsigned i=1;i<8;i++)words[i]=r.view[i];MemoryBarrier();
++  if(seq!=r.view[0]||words[1]!=0x534e4d31||words[7]!=1)return r.report(motion_invalid);
++  uint32_t tick=uint32_t(words[2]);
++  if(uint32_t(GetTickCount())-tick>200){r.filter=TiltFilter{};return r.report(motion_invalid);}
++  return r.report(r.filter.accept({tick,words[3]/1000.0,words[4]/1000.0,words[5]/1000.0,words[6]/1000.0}));
++#else
++  return motion_invalid;
++#endif
++}
++}
+diff --git a/ares/md/controller/sf-synapse/motion.hpp b/ares/md/controller/sf-synapse/motion.hpp
+new file mode 100644
+--- /dev/null
++++ b/ares/md/controller/sf-synapse/motion.hpp
+@@ -0,0 +1,88 @@
++#pragma once
++#include <cstdint>
++#include <cmath>
++#include <algorithm>
++namespace sf_synapse {
++// Reserved invalid sample: 0x80. Signed values -127..127.
++inline constexpr int motion_invalid = -128;
++inline uint8_t motion_crc(uint8_t v) {
++  uint8_t c = uint8_t(0xa7 ^ v);
++  for(unsigned i=0;i<8;i++) c = uint8_t((c<<1)^((c&128)?7:0));
++  return c;
++}
++struct MotionSample { uint32_t tick; double gz, ax, ay, az; };
++struct TiltFilter {
++  bool initialized=false, gravityReference=false;
++  uint32_t tick=0;
++  double angle=0, reference=0;
++  static double wrap(double d) { return std::remainder(d,360.0); }
++  int accept(const MotionSample& s) {
++    if(!std::isfinite(s.gz)||!std::isfinite(s.ax)||!std::isfinite(s.ay)||!std::isfinite(s.az)) return motion_invalid;
++    double norm=std::sqrt(s.ax*s.ax+s.ay*s.ay+s.az*s.az);
++    double projection=std::hypot(s.ax,s.ay);
++    bool gravity=norm>=0.82&&norm<=1.18&&projection>=0.32;
++    double measured=std::atan2(s.ay,s.ax)*57.29577951308232;
++    if(!initialized) {
++      if(std::abs(s.gz)>15 || norm<0.82 || norm>1.18) return motion_invalid;
++      initialized=true; tick=s.tick; angle=0; gravityReference=gravity; reference=measured;
++    } else if(s.tick!=tick) {
++      uint32_t dt=s.tick-tick; tick=s.tick;
++      if(dt>200) { initialized=false; gravityReference=false; return motion_invalid; }
++      angle=wrap(angle+std::clamp(s.gz,-125.0,125.0)*double(dt)/1000.0);
++      if(gravity) {
++        if(!gravityReference) { reference=wrap(measured-angle); gravityReference=true; }
++        // Small complementary correction, with timestamp-derived gain.
++        double gain=1.0-std::exp(-double(dt)/350.0);
++        angle=wrap(angle+gain*wrap(measured-reference-angle));
++      }
++    }
++    double control=std::clamp(angle,-45.0,45.0);
++    // 2-degree deadzone, continuous response outside it.
++    if(std::abs(control)<=2) return 0;
++    return int(std::lround(std::copysign((std::abs(control)-2.0)*127.0/43.0,control)));
++  }
++};
++// Fast read-only subprotocol. Runs only while the v1 link is in LEGACY.
++// Two non-pad low pulse widths, then six low-nibble clocks. A failed
++// handshake returns the ordinary controller, never a fabricated sample.
++struct MotionLink {
++  enum Phase { Idle, Key1, Gap, Key2, Reply } phase=Idle;
++  bool armed=false, high=true;
++  uint32_t last=0;
++  unsigned pos=0;
++  int nibble=-1;
++  uint8_t packet[6]{};
++  void reset() { *this=MotionLink{}; }
++  static bool range(uint32_t n,unsigned lo,unsigned hi){return n>=lo&&n<=hi;}
++  template<class Provider>
++  int update(bool level,uint32_t now,bool allowed,Provider provider) {
++    if(!allowed){reset();return -1;}
++    if(!armed){armed=true;high=level;last=now;return -1;}
++    uint32_t dt=now-last;
++    if(phase!=Idle&&dt>500){phase=Idle;nibble=-1;pos=0;}
++    if(level==high)return !high&&phase==Reply?nibble:-1;
++    high=level;last=now;nibble=-1;
++    switch(phase){
++      case Idle: if(!high&&dt>=250)phase=Key1;break;
++      case Key1: phase=high&&range(dt,135,180)?Gap:Idle;break;
++      case Gap: phase=!high&&range(dt,25,80)?Key2:Idle;break;
++      case Key2:
++        if(high&&range(dt,220,270)){
++          int sample=provider(); if(sample< -127||sample>127)sample=motion_invalid;
++          uint8_t v=uint8_t(sample),c=motion_crc(v);
++          packet[0]=0xd;packet[1]=6;packet[2]=v&15;packet[3]=v>>4;packet[4]=c&15;packet[5]=c>>4;
++          pos=0;phase=Reply;
++        }else phase=Idle;
++        break;
++      case Reply:
++        if(!high){if(range(dt,20,95))nibble=packet[pos];else phase=Idle;}
++        else if(!range(dt,35,120)||++pos==6){phase=Idle;pos=0;}
++        break;
++    }
++    return nibble;
++  }
++};
++// OS boundary: no SDK headers inside the emulator core.
++bool motion_enabled();
++int motion_sample();
++}

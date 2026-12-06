@@ -1,0 +1,45 @@
+SILICON SENSE NATIVE - SONIC MOTION RC2 (CANDIDATO EXPERIMENTAL)
+
+1. Extraia NA MESMA pasta do FIX7 que compilou no Ally:
+   C:\01\SSYN-007B-Local-Build
+2. Feche qualquer ares aberto e rode BUILD_MOTION.bat UMA vez.
+   Usa somente o CMake/Ninja/Clang/Git/venv local ja existente.
+   Nao baixa nada, nao instala ferramentas, nao chama pacman.
+   O script confere os arquivos exatos do FIX7 e aplica o patch temporariamente.
+   Compila de forma incremental, testa --version e o rumble trace original
+   ligado/desligado. So apos sucesso cria ares_sf_motion/ares.exe.
+   A pasta ares_sf_windows e o executavel original nao sao substituidos.
+   O patch local e revertido mesmo se o build falhar (a proxima compilacao
+   do FIX7 pode precisar recompilar os objetos alterados pelo candidato).
+   Se faltar algum requisito ou ocorrer erro, pare e envie logs/motion-*/.
+3. Rode JOGAR_SONIC_MOTION.bat. O provedor abre Gyrometer/Accelerometer
+   do Windows e cria uma memoria compartilhada local temporaria. Nenhuma
+   tecla simulada, nenhum Lua, nenhuma escrita/leitura da RAM do jogo.
+   O cartucho de Mega Drive consulta o adaptador e calcula o angulo real.
+   Entre na Special Stage com o Ally na posicao neutra, depois incline
+   suavemente para esquerda/direita. O D-pad e os botoes continuam normais.
+   O controle de inclinacao altera a velocidade angular, nao fixa diretamente
+   o angulo absoluto. Se a resposta estiver invalida, a rotacao original volta.
+   Os efeitos de rumble da RC1 sao preservados. Mantenha o aparelho firme.
+   Caso fique invertido, anote o sentido; nao altere o driver.
+4. Feche o ares normalmente. O provedor fecha e restaura ReportInterval.
+   Os arquivos sensor.log e ares.log registram contagem de leituras e consultas.
+   Envie a pasta logs/motion-* mais recente. Nao precisa enviar o executavel.
+
+DADOS DO PROBE REAL: gyro e accel OPEN, zero erros; 256 amostras/12s,
+21,3 Hz efetivos; intervalo mediano 47 ms; configurado 16 ms; tilt NOT_EXPOSED.
+Limite observado gyro cerca de +/-125 graus/s. Os dados brutos nao estao
+incluidos neste pacote; sao dados do aparelho do proprietario.
+
+VALIDACAO LOCAL: ROM original REV00 conferida, 10 hooks RC1 mantidos,
+510 valores assinados (255 NTSC + 255 PAL), 14 fallbacks, CRC incorreto,
+IPS roundtrip, 256 amostras reais reproduzidas offline no filtro C++.
+Maximo modelado da consulta nova: 1,398 ms. O protocolo de rumble antigo
+continua sincronico (~57 ms/evento). O modelo nao e um emulador completo.
+Windows/PowerShell/ares completo e tilt fisico ainda NAO foram executados
+neste ambiente. Este e um candidato de teste, nao uma release validada.
+
+A ROM RC2 tambem pode abrir no FIX7 original: sem provedor/fast link, o
+cartucho conserva a rotacao original; isso NAO testa controle por gyro.
+O zip inclui a ROM modificada para o teste privado do proprietario, o IPS
+que reproduz exatamente a ROM, o codigo fonte e a evidencia local.

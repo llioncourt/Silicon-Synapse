@@ -1,0 +1,8 @@
+PASS 7.670454 MHz: 255 signed values, 7 fallback cases, all 10 RC1 rumble sites on extended bridge
+PASS 7.600489 MHz: 255 signed values, 7 fallback cases, all 10 RC1 rumble sites on extended bridge
+MAX modeled motion-hook overhead 1.398 ms (not a hardware or full emulator timing measurement)
+PASS synthetic reference rotation, deadzone, stale-reset
+REAL CAPTURE OFFLINE replay: 256 samples, 256 valid, signed tilt range -127..127; no live hardware gameplay claim
+PASS: exact original REV00, RC1-preserved ROM, IPS roundtrip, exit routine untouched. Instruction subset + compiled C++ bridge only.
+PASS exact FIX7 fixture patch and reversal; Linux standalone TU compile; Python syntax.
+NOT RUN: Windows SDK, PowerShell sensor feeder, incremental build, full ares gameplay, physical gyro feedback.
