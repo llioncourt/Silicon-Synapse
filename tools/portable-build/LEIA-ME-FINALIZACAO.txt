@@ -1,0 +1,46 @@
+SILICON SYNAPSE - SSYN-007B - FINALIZACAO DO BUILD FIX7
+
+O log original windows-20261206-001940-858654.log confirmou:
+  [21/21] Linking CXX executable desktop-ui\rundir\ares.exe
+  [exit 0]
+  Git tree: 897eb65d59926b5bbb61495a1125df28484a9afd
+
+O erro posterior foi KeyError: SystemRoot, na verificacao de runtime.
+O executavel ja existe. Nao precisa recompilar nem reinstalar ferramentas.
+
+1. Extraia este ZIP SOBRE a pasta do FIX7 existente:
+   C:\01\SSYN-007B-Local-Build
+2. Execute somente FINALIZAR_WINDOWS.bat.
+   NAO execute BUILD_WINDOWS.bat para recuperar este build.
+
+O finalizador usa o venv existente e llvm-objdump local, encontra o log de
+link bem-sucedido, recupera o rundir original e preserva os arquivos antigos.
+As pastas do Windows sao obtidas por GetSystemWindowsDirectoryW e
+GetSystemDirectoryW, sem depender de nomes de variaveis do ambiente.
+Nenhum download, Git, Ninja, CMake, compilador ou instalacao global.
+
+Saidas:
+  ARES_SF_WINDOWS.zip: pacote com ares.exe, DLLs, dados, ROM e launchers.
+  ARES_SF_WINDOWS_NAO_VALIDADO.zip: se --version falhar (candidato somente).
+  ENVIAR_ARES_WINDOWS_TESTE_PARA_BRODINHA.zip: manifest, imports, startup,
+    logs e PNGs dos testes de ROM, sem incluir todo o executavel.
+  ENVIAR_ARES_WINDOWS_FINALIZACAO_ERRO.zip: erro da finalizacao, se ocorrer.
+
+Exit 0 significa ZIP produzido e --version retornou 0, NAO rumble validado.
+O teste de ROM usa o replay SF, 240 frames, ligado/desligado, trace-only.
+Em caso de falha do trace, o ZIP continua disponivel e o manifest registra
+NOT PASSED. A vibracao fisica continua nao testada.
+Para testar com controle XInput, extraia ARES_SF_WINDOWS.zip e execute
+START_RUMBLE.bat, configure o controle e aperte START na ROM. Slot 0 por
+padrao; outro slot (0 a 3) pode ser passado ao BAT.
+
+O build_local.py tambem recebeu a correcao para futuros builds.
+Nenhuma alteracao de workflow, main ou codigo C++ nesta entrega.
+Linux/WSL nao foi compilado nem validado nesta etapa.
+
+Validacao feita em Linux: parser do log real, compilacao de PE com DLLs
+encadeadas, coleta transitiva, erros de dependencia, CRC e SHA256 do ZIP,
+processo real e timeout, e testes de falha do trace (simulados).
+API Windows, BAT e execucao do ares real nao executados no ambiente Linux.
+TESTES.txt contem o resultado completo. test_finalizer.py e para auditoria
+em laboratorio; nao e necessario executa-lo no seu Windows.

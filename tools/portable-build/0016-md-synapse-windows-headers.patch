@@ -1,0 +1,12 @@
+--- a/ares/md/controller/controller.cpp
++++ b/ares/md/controller/controller.cpp
+@@ -1,5 +1,8 @@
+-#include <md/md.hpp>
++#if defined(_WIN32)
++#include <nall/windows/windows.hpp>
++#endif
+ #include "sf-synapse/host.hpp"
++#include <md/md.hpp>
+ 
+ namespace ares::MegaDrive {
+ 

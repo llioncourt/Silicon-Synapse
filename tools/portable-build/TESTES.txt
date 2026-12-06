@@ -1,0 +1,19 @@
+test_actual_import_parser (test_finalizer.FinalizerTests.test_actual_import_parser) ... ok
+test_actual_log_parse (test_finalizer.FinalizerTests.test_actual_log_parse) ... ok
+test_capture_actual_process_and_timeout (test_finalizer.FinalizerTests.test_capture_actual_process_and_timeout) ... ok
+test_failed_link_rejected (test_finalizer.FinalizerTests.test_failed_link_rejected) ... ok
+test_find_and_preserve_existing (test_finalizer.FinalizerTests.test_find_and_preserve_existing) ... ok
+test_missing_exe_rejected (test_finalizer.FinalizerTests.test_missing_exe_rejected) ... ok
+test_missing_systemroot_and_mixed_case (test_finalizer.FinalizerTests.test_missing_systemroot_and_mixed_case) ... ok
+test_real_pe_transitive_imports (test_finalizer.FinalizerTests.test_real_pe_transitive_imports) ... ok
+test_trace_failure_not_pass (test_finalizer.FinalizerTests.test_trace_failure_not_pass) ... ROM trace: enabled
+{'exit': 0, 'expected_rumble_requests': 1, 'observed_rumble_requests': 0, 'png_present': False, 'trace_check': False}
+ROM trace: disabled
+{'exit': 0, 'expected_rumble_requests': 0, 'observed_rumble_requests': 0, 'png_present': False, 'trace_check': False}
+ok
+test_zip_contents_and_hash (test_finalizer.FinalizerTests.test_zip_contents_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.006s
+
+OK

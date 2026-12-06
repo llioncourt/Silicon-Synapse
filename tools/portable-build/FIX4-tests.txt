@@ -1,0 +1,14 @@
+test_config_integrity (__main__.BootstrapTests.test_config_integrity) ... ok
+test_exhausted (__main__.BootstrapTests.test_exhausted) ... ok
+test_missing (__main__.BootstrapTests.test_missing) ... ok
+test_other (__main__.BootstrapTests.test_other) ... ok
+test_recovers (__main__.BootstrapTests.test_recovers) ... ok
+test_signature (__main__.BootstrapTests.test_signature) ... ok
+test_success (__main__.BootstrapTests.test_success) ... ok
+test_upgrade_retry (__main__.BootstrapTests.test_upgrade_retry) ... ok
+test_wrong_environment (__main__.BootstrapTests.test_wrong_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.366s
+
+OK

@@ -1,0 +1,12 @@
+SSYN-007B FIX6 - incremental Windows headers correction
+Extract over the existing C:\01\SSYN-007B-Local-Build folder.
+Run BUILD_WINDOWS.bat normally. Do not use --fresh.
+Requires previous PORTABLE FIX4 and FIX5 files (this is an overlay).
+No new toolchain or source downloads are required for the existing checkout.
+Uses the same local pinned checkout plus patch 0016; updates the staged Git
+manifest only after the exact patch applies successfully. Keeps CMake/Ninja
+build directory and prior object files. Compiles the real controller.cpp
+translation unit first before continuing desktop-ui build.
+The patch is also published on synapse-rumble, commit da487f4309de15467f12b8569237d0b11ecb4b5a.
+6 Git fixture tests passed; actual Windows build has not been run here.
+If compilation fails, send ENVIAR_ARES_WINDOWS_ERRO_PARA_BRODINHA.zip.

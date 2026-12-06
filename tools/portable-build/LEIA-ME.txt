@@ -1,0 +1,58 @@
+FIX4: extraia POR CIMA da pasta C:\01\SSYN-007B-Local-Build.
+O log FIX3 confirmou resolucao de 101 pacotes; falha de download de duas assinaturas no mirror canadense. FIX4 usa repo.msys2.org diretamente e dois mirrors Tier 1, sem geo redirect. Tenta novamente apenas falhas de rede (ate 3 tentativas por etapa). Mantem o cache, TLS e verificacao de assinaturas; nao altera pacman.conf original.
+
+SILICON SYNAPSE SSYN-007B - PORTABLE BUILD (FIX4)
+================================================
+Use uma pasta simples: C:\01\SSYN-007B-PORTABLE
+Nao extraia em OneDrive, Area de Trabalho ou caminho com espacos/acentos.
+Pode extrair sobre C:\01\SSYN-007B-Local-Build se quiser reaproveitar os fontes.
+
+WINDOWS: BUILD_WINDOWS.bat
+- Nao usa Visual Studio, Python, Git, CMake, Clang, SDK ou Ninja previamente
+  instalados. PATH do processo e isolado. Sem admin e sem instalacao global.
+- Baixa o MSYS2 base oficial fixado em 2026-11-20, verifica SHA256 e extrai em
+  tools-portable\msys64. Pacman instala/atualiza somente nessa arvore local
+  (repositorios assinados; versoes de pacotes podem mudar na primeira execucao).
+- Python MinGW e venv-win ficam em tools-portable. O venv nao usa pip.
+- Antes de buscar/aplicar fontes, compila e roda um C++20 com headers do
+  Windows, XInput e std::thread, usando Clang/Ninja/CMake da propria pasta.
+- Em seguida compila e roda o teste C++ do protocolo e um teste de compilacao
+  do host.hpp, e finalmente o ares_sf. O CMake pode baixar deps oficiais do
+  ares dentro da arvore de fontes. Shader librashader desativado.
+- Padrao: somente Mega Drive (objetivo do teste). Para todos os consoles:
+    BUILD_WINDOWS.bat -Cores all
+  Para mudar paralelismo: BUILD_WINDOWS.bat -Jobs 4
+- Resultado: ARES_SF_WINDOWS.zip. Inclui ROM, launcher e DLLs MinGW detectadas.
+  O --version do exe e testado com PATH sem ferramentas de compilacao.
+- Extraia e rode START_RUMBLE.bat; controle XInput no slot 0 (ou passe 1,2,3).
+  Configure os botoes do controle no ares; START envia DB9 rumble de 500ms.
+  Azul aguardando, verde resposta correta, vermelho erro. TRACE_ONLY nao e
+  vibracao fisica.
+
+LINUX: BUILD_LINUX_WSL.bat
+- Requer apenas o recurso WSL2 do Windows previamente habilitado. Nao instala
+  ou habilita WSL no host automaticamente; nao usa nenhuma distro existente.
+- Baixa imagem Ubuntu 24.04 oficial com hash fixado, importa uma distro
+  exclusiva SSYN007B-<hash-do-caminho>, com disco em tools-portable\wsl-root.
+  Isso registra uma distro no WSL, mas nao instala pacotes no Windows nem nas
+  distros existentes. O nome e a propriedade sao registrados em wsl-owner.txt.
+- Instala dependencias apt SOMENTE nessa distro; cria venv em /root/ssyn-venv.
+- Build em filesystem Linux para evitar problemas de symlink/permissao NTFS.
+- Envie ENVIAR_ARES_LINUX_PARA_BRODINHA.tar.gz. Contem ELF, runtime ares,
+  libs nao-glibc detectadas (fallback), ldd, manifest, ROM, logs, screenshots
+  e testes enabled/disabled. Testes TRACE_ONLY nao provam vibracao real.
+- BUILD_LINUX.sh e reservado ao ambiente isolado; nao altera Linux do usuario.
+
+AMBOS
+- Internet necessaria no primeiro bootstrap. Os downloads sao mantidos no
+  projeto/distro. Git commits fixados: ares_sf 35ce4c247a6a69bf1d04d48e264b8f9a396eaa0d;
+  ares 0b928930af4cc59ed99e942996f0d3c815379388. Sem Actions ou workflows novos.
+- Bootstrap usa apenas PowerShell/curl/tar nativos do Windows; TLS ligado e
+  hashes conferidos. WSL2 e a unica dependencia de sistema extra para Linux.
+- Logs em logs/. Se falhar, envie o ZIP ENVIAR_ARES_*_BOOTSTRAP_ERRO.zip e,
+  se existir e for desta execucao, ENVIAR_ARES_*_ERRO_PARA_BRODINHA.zip.
+- Nenhum build do ESP32. Nenhuma gravacao de hardware.
+
+VALIDACAO AQUI: scripts Python compilados em bytecode, Bash -n, teste C++
+com ASan/UBSan, hash da ROM. PowerShell/MSYS2/WSL e build completo ainda nao
+executados neste ambiente Linux. Nao e garantia de sucesso no Windows.

@@ -1,0 +1,12 @@
+test_cmake_separate_with_pch (__main__.Isolation.test_cmake_separate_with_pch) ... ok
+test_digest_refused (__main__.Isolation.test_digest_refused) ... ok
+test_existing_fix6 (__main__.Isolation.test_existing_fix6) ... ok
+test_real_linux_trace (__main__.Isolation.test_real_linux_trace) ... [Synapse] TRACE_ONLY RUMBLE weak=64 strong=200 ms=20
+[Synapse] TRACE_ONLY STOP OK
+ok
+test_upgrade_and_repeat (__main__.Isolation.test_upgrade_and_repeat) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.246s
+
+OK

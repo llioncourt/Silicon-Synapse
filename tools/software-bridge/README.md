@@ -1,0 +1,9 @@
+# SSYN-007A - software-only bridge checkpoint (candidate)
+
+Original C protocol and firmware mailbox code compiled to WebAssembly, not an Xtensa firmware rebuild. No hardware purchase or flashing. The existing C files and captured trace are exact Git blobs from Silicon-Synapse main at SSYN-006 (see hashes.txt). bridge.c and wasm-include/string.h are new host glue.
+
+Actual local tests: run `node test.js` from this directory (Node 22 used). No installation required if Node is already available. See test-results.txt. Three recorded 68000 transactions replayed through the C/WASM adapter; 550 transitions, 63 nibbles; disabled adapter, timeout, synthetic RUMBLE unsupported and corrupted CRC rejected. Status 0x41 is explicitly a fixture. Rumble capability is absent in the original production mailbox backend; no real radio or controller execution.
+
+Build (optional): `clang --target=wasm32 -O2 -Wall -Wextra -Werror -fno-builtin -nostdlib -Iwasm-include -Wl,--no-entry -Wl,--export=bridge_init -Wl,--export=bridge_edge -Wl,--export=bridge_read -Wl,--export=bridge_phase -Wl,--export=bridge_completed -Wl,--export=bridge_services -o bridge.wasm bridge.c`.
+
+Next: run-live.js is a candidate adapter for the existing PicoDrive harness. It removes the JS protocol from the active I/O path. Invocation: `node run-live.js PATH/picodrive_db9.js PATH/Genesis.js PATH/Silicon-Synapse-SSYN-005D-DB9-TEST.bin`. Use repository harness at blob 7796c1b7f99d0bd5d460060e8edb9a0bb655ff47 and upstream Genesis.js from lrusso/Genesis commit 543586bf21f7855f6cb1614f114e2dfc708954ed. The script checks harness and ROM hashes; upstream must be retrieved from that pinned commit by operator. Live integration was syntax-checked but NOT executed here: direct GitHub network access in the container failed (DNS). No live integration PASS claimed. No change to firmware or production readiness. Not published to GitHub.

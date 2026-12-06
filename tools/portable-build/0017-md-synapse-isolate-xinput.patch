@@ -1,0 +1,153 @@
+--- a/ares/md/controller/sf-synapse/host.hpp
++++ b/ares/md/controller/sf-synapse/host.hpp
+@@ -6,12 +6,11 @@
+ #include <cstdlib>
+ #include <mutex>
+ #include <thread>
+-#if defined(_WIN32)
+-#include <windows.h>
+-#include <xinput.h>
+-#endif
+ 
+ namespace sf_synapse {
++// SDK types and macros must never enter an ares core translation unit.
++bool xinput_open();
++bool xinput_motor(unsigned slot, unsigned weak, unsigned strong);
+ inline bool flag(const char* key) {
+   const char* v = std::getenv(key); return v && v[0] == '1' && !v[1];
+ }
+@@ -23,51 +22,26 @@
+   unsigned slot = 0;
+   uint64_t generation = 0;
+   std::chrono::steady_clock::time_point deadline;
+-#if defined(_WIN32)
+-  HMODULE dll = nullptr;
+-  using SetState = DWORD (WINAPI*)(DWORD, XINPUT_VIBRATION*);
+-  SetState setState = nullptr;
+-#endif
++  bool motorReady = false;
+   ~Host() {
+     { std::lock_guard<std::mutex> guard(mutex); stopLocked(); quitting = true; ++generation; }
+     cv.notify_all();
+     if(worker.joinable()) worker.join();
+-#if defined(_WIN32)
+-    if(dll) FreeLibrary(dll);
+-#endif
+   }
+   void configure() {
+     stop();
+     trace = flag("ARES_SYNAPSE_TRACE_ONLY");
+     const char* p = std::getenv("ARES_SYNAPSE_XINPUT");
+     slot = p && p[0] >= '0' && p[0] <= '3' && !p[1] ? unsigned(p[0]-'0') : 4;
+-#if defined(_WIN32)
+-    if(slot < 4 && !trace && !dll) {
+-      dll = LoadLibraryExW(L"xinput1_4.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+-      if(!dll) dll = LoadLibraryExW(L"xinput9_1_0.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+-      if(dll) setState = reinterpret_cast<SetState>(GetProcAddress(dll,"XInputSetState"));
+-    }
+-#endif
++    motorReady = slot < 4 && !trace && xinput_open();
+   }
+   bool supported() const {
+     if(trace) return true;
+-#if defined(_WIN32)
+-    return slot < 4 && setState;
+-#else
+-    return false;
+-#endif
++    return slot < 4 && motorReady;
+   }
+   bool motor(unsigned weak,unsigned strong) {
+     if(trace) return true;
+-#if defined(_WIN32)
+-    if(slot >= 4 || !setState) return false;
+-    XINPUT_VIBRATION v{};
+-    v.wLeftMotorSpeed = static_cast<WORD>(strong * 257u);
+-    v.wRightMotorSpeed = static_cast<WORD>(weak * 257u);
+-    return setState(slot, &v) == ERROR_SUCCESS;
+-#else
+-    (void)weak; (void)strong; return false;
+-#endif
++    return slot < 4 && motorReady && xinput_motor(slot, weak, strong);
+   }
+   void stopLocked() {
+     if(active) {
+--- /dev/null
++++ b/ares/md/controller/sf-synapse/xinput.cpp
+@@ -0,0 +1,50 @@
++// Standalone translation unit: do not include ares/nall or its PCH here.
++#if defined(_WIN32)
++#ifndef WIN32_LEAN_AND_MEAN
++#define WIN32_LEAN_AND_MEAN
++#endif
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#include <xinput.h>
++#include <initializer_list>
++#endif
++
++namespace sf_synapse {
++#if defined(_WIN32)
++namespace {
++using SetState = DWORD (WINAPI*)(DWORD, XINPUT_VIBRATION*);
++SetState loadXInput() {
++  // Keep a successful module loaded for process lifetime (worker may stop at exit).
++  for(const wchar_t* name : {L"xinput1_4.dll", L"xinput9_1_0.dll"}) {
++    HMODULE dll = LoadLibraryExW(name, nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
++    if(!dll) continue;
++    if(auto fn = GetProcAddress(dll, "XInputSetState")) return reinterpret_cast<SetState>(fn);
++    FreeLibrary(dll);
++  }
++  return nullptr;
++}
++SetState api() { static const SetState fn = loadXInput(); return fn; }
++}
++#endif
++bool xinput_open() {
++#if defined(_WIN32)
++  return api() != nullptr;
++#else
++  return false;
++#endif
++}
++bool xinput_motor(unsigned slot, unsigned weak, unsigned strong) {
++#if defined(_WIN32)
++  if(slot >= 4 || weak > 255 || strong > 255 || !api()) return false;
++  XINPUT_VIBRATION v{};
++  v.wLeftMotorSpeed = static_cast<WORD>(strong * 257u);
++  v.wRightMotorSpeed = static_cast<WORD>(weak * 257u);
++  return api()(slot, &v) == ERROR_SUCCESS;
++#else
++  (void)slot; (void)weak; (void)strong;
++  return false;
++#endif
++}
++}
+--- a/ares/md/controller/controller.cpp
++++ b/ares/md/controller/controller.cpp
+@@ -1,7 +1,4 @@
+-#if defined(_WIN32)
+-#include <nall/windows/windows.hpp>
+-#endif
+ #include "sf-synapse/host.hpp"
+ #include <md/md.hpp>
+ 
+ namespace ares::MegaDrive {
+--- a/ares/md/CMakeLists.txt
++++ b/ares/md/CMakeLists.txt
+@@ -9,6 +9,13 @@
+ 
+ target_link_libraries(ares PRIVATE qon)
+ 
++# Keep the Windows SDK outside the core, including unity and PCH builds.
++target_sources(ares PRIVATE controller/sf-synapse/xinput.cpp)
++set_source_files_properties(
++  "${CMAKE_CURRENT_SOURCE_DIR}/controller/sf-synapse/xinput.cpp"
++  TARGET_DIRECTORY ares PROPERTIES SKIP_PRECOMPILE_HEADERS ON
++)
++
+ ares_add_sources(
+   CORE #
+     md

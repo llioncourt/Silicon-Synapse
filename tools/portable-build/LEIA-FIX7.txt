@@ -1,0 +1,9 @@
+FIX7 - XInput SDK isolation (incremental overlay)
+Extract over C:\01\SSYN-007B-Local-Build, replacing files. Requires existing FIX4/5/6 package.
+Run BUILD_WINDOWS.bat; no --fresh. No toolchain download required for the installed environment.
+The real Windows SDK headers now exist only in xinput.cpp; controller.cpp uses the platform-neutral host header.
+The script upgrades FIX5/6 staged source manifest and retains Ninja objects, then compiles the two exact affected translation units before the full build.
+Linux builds use the same isolated backend with a non-Windows stub and explicit trace-only mode.
+Published patch 0017: 5c83d9a3bd1f3eeedaa3267b96e599df96160987 on synapse-rumble.
+Verified: 5 local tests (Git migration, idempotency, invalid digest, real Linux host trace and CMake PCH isolation). Windows compilation and physical motor output remain unverified here.
+If error, send ENVIAR_ARES_WINDOWS_ERRO_PARA_BRODINHA.zip.

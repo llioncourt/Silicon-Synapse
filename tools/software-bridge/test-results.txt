@@ -1,0 +1,8 @@
+PASS opcode=1 edges=194 nibbles=21
+PASS opcode=2 edges=178 nibbles=21
+PASS opcode=3 edges=178 nibbles=21
+PASS disabled adapter
+PASS timeout releases bus
+PASS 550 recorded transitions, 63 nibbles; status=0x41 is a fixture, not Bluetooth evidence.
+PASS valid RUMBLE returns UNSUPPORTED (production core has no rumble backend)
+PASS corrupted request CRC rejected

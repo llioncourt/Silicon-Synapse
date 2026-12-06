@@ -1,0 +1,11 @@
+test_dirty_refused (__main__.HeaderFix.test_dirty_refused) ... ok
+test_existing_fix5 (__main__.HeaderFix.test_existing_fix5) ... ok
+test_fresh (__main__.HeaderFix.test_fresh) ... ok
+test_linux_unchanged (__main__.HeaderFix.test_linux_unchanged) ... ok
+test_repeat (__main__.HeaderFix.test_repeat) ... ok
+test_wrong_fix_digest_refused (__main__.HeaderFix.test_wrong_fix_digest_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.170s
+
+OK

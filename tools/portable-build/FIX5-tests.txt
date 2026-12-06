@@ -1,0 +1,11 @@
+test_dirty_original_preserved (__main__.Recovery.test_dirty_original_preserved) ... ok
+test_fresh (__main__.Recovery.test_fresh) ... ok
+test_hash_mismatch (__main__.Recovery.test_hash_mismatch) ... ok
+test_legacy_windows_separator (__main__.Recovery.test_legacy_windows_separator) ... ok
+test_partial_and_corrupt (__main__.Recovery.test_partial_and_corrupt) ... ok
+test_second_recovery (__main__.Recovery.test_second_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.318s
+
+OK
