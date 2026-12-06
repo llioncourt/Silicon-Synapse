@@ -1,0 +1,36 @@
+SILICON SYNAPSE - DIAGNOSTICO TEXTUAL (FIX7 RUNTIME)
+
+Extraia este ZIP diretamente em C:\01\SSYN-007B-Local-Build (ou dentro
+ de ares_sf_windows). Feche o ares antes. Execute DIAGNOSTICO_RUMBLE.bat.
+Nao execute BUILD_WINDOWS.bat. Nao precisa baixar, recompilar ou instalar nada.
+O launcher usa apenas o Python do venv portatil que ja existe, DLLs nativas
+ do Windows e o ares.exe ja empacotado. Preserva settings-rumble.bml.
+
+O launcher:
+1. Enumera XInput 0-3. Seleciona primeiro conectado (override: BAT 0..3).
+   Faz um pulso de 500 ms via XInputSetState, seguido de STOP.
+2. Executa a ROM original + o mesmo replay validado, com XInput real.
+3. Executa a NOVA ROM textual automaticamente em trace-only, captura PNG.
+4. Abre a ROM textual com XInput real e as configuracoes existentes.
+   Dispara sozinha, mostra TH high/low, START, ACK, resposta e status.
+   Pressionar START novamente permite repetir e registra START no Windows.
+   Feche o ares para consolidar os logs em ENVIAR_DIAGNOSTICO_RUMBLE_PARA_BRODINHA.zip.
+
+RESULTADOS:
+  START OBSERVED: YES = a ROM observou o botao fisico (bit 5 ativo baixo).
+  HANDSHAKE ACK: A = adaptador virtual reconheceu o protocolo.
+  OK - HOST ACCEPTED = retorno completo 00 e CRC validos.
+  UNSUPPORTED BACKEND = retorno 02, rumble nao disponivel no backend.
+  HOST IO ERROR = retorno 03, backend reportou falha de I/O.
+  BAD ARGUMENT = retorno 01.
+  NO ACK - CHECK PAD/PORT = sem ACK correto. Verificar porta 1 e pad.
+  INVALID REPLY OR CRC = resposta nao reconhecida.
+  XInput retorno 0 = chamada aceita; NAO prova vibracao fisica.
+
+VALIDACAO LOCAL: teste de 5 resultados e repeticao START usando modelo de
+ subconjunto de instrucoes/VDP e o C real do protocolo Synapse; 7 testes
+ unitarios do launcher (API XInput simulada); sintaxe Python; ZIP CRC.
+ preview_model.png e imagem produzida pelo modelo, NAO screenshot do ares.
+ A ROM original e o replay ja passaram no ares real em TRACE_ONLY, conforme
+ log fornecido pelo usuario. A nova ROM e o launcher ainda nao foram
+ executados no Windows. Nenhum teste de vibracao fisica foi concluido aqui.

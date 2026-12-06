@@ -1,0 +1,12 @@
+Extraia no diretorio C:\01\SSYN-007B-Local-Build.
+Feche o ares. Execute TESTE_ROM_ISOLADO.bat.
+Sem downloads, build, instalacao ou chamadas XInputSetState pelo launcher.
+Usa o slot 0 confirmado no seu log e a ROM textual ja executada.
+A configuracao BML original permanece intacta. A copia inclui 17
+atribuicoes globais da porta 1 obtidas do seu perfil Fighting Pad.
+Dois testes em ordem sorteada, mesmas ROM e configuracoes, cada um com
+backend real ou trace-only. Espere o teste automatico e pressione START.
+Feche o ares e responda se vibrou no automatico, no START, e se a tela
+mostrou START OBSERVED: YES. Se nao souber, responda ?.
+Os logs ficam em logs/synapse-isolado-<data>/, inclusive RESULTADO.txt.
+Nao e necessario enviar um ZIP; copie o resumo que aparece no console.
