@@ -1,0 +1,81 @@
+{
+  "base_sha256": "d2163f1cc7a200075e1129f038a245c421688e2d62afca9934fedeffdf833cf5",
+  "rom_sha256": "fe60767c32b1e8e03e51174df1fefece6a7b356853c0732926eb3860efb993b7",
+  "size": 1048576,
+  "code_end": "0x8424a",
+  "hooks": [
+    {
+      "offset": "0x857e",
+      "original": "4ef90003e06a",
+      "replacement": "4ef900080000",
+      "target": "health_hook"
+    },
+    {
+      "offset": "0xc17e",
+      "original": "70ff6000c402",
+      "replacement": "4ef900080032",
+      "target": "single_hook"
+    },
+    {
+      "offset": "0xc22a",
+      "original": "30046100c356",
+      "replacement": "4eb900080042",
+      "target": "spread_hook"
+    },
+    {
+      "offset": "0xb44e",
+      "original": "70ff6100d138",
+      "replacement": "4eb900080052",
+      "target": "magic_hook"
+    }
+  ],
+  "labels": {
+    "health_hook": 524288,
+    "health_return": 524328,
+    "single_hook": 524338,
+    "spread_hook": 524354,
+    "magic_hook": 524370,
+    "damage": 524386,
+    "damage_restore": 528590,
+    "damage_ret": 528596,
+    "shuriken": 528604,
+    "shuriken_restore": 532808,
+    "shuriken_ret": 532814,
+    "spread": 532822,
+    "spread_restore": 537026,
+    "spread_ret": 537032,
+    "ninjitsu": 537040,
+    "ninjitsu_restore": 541244,
+    "ninjitsu_ret": 541250
+  },
+  "effects": {
+    "damage": {
+      "seq": 1,
+      "weak": 160,
+      "strong": 220,
+      "ms": 240,
+      "request": "a55a01040104a0dc00f06e11"
+    },
+    "shuriken": {
+      "seq": 2,
+      "weak": 125,
+      "strong": 0,
+      "ms": 80,
+      "request": "a55a010402047d000050946b"
+    },
+    "spread": {
+      "seq": 3,
+      "weak": 220,
+      "strong": 65,
+      "ms": 160,
+      "request": "a55a01040304dc4100a0888b"
+    },
+    "ninjitsu": {
+      "seq": 4,
+      "weak": 150,
+      "strong": 245,
+      "ms": 550,
+      "request": "a55a0104040496f50226f3ee"
+    }
+  }
+}

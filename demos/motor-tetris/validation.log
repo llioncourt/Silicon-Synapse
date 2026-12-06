@@ -1,0 +1,6 @@
+All 37 note commands and final STOP matched, including CRC responses.
+Model timing: first-to-stop ms 15986.6 max onset error ms 13.4 minimum inter-pulse gap ms 64.4
+Disabled backend: explicit textual error and no motor commands.
+Backend error on first, middle and last note: no further requests.
+Unsupported backend: no motor commands.
+PASS: independent 68000 instruction subset and actual C transport; not a real emulator run.

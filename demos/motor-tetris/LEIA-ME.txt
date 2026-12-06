@@ -1,0 +1,32 @@
+SILICON SYNAPSE / MOTOR TETRIS - EXPERIMENTO 1
+
+1. Extraia por cima da pasta principal do SSYN-007B-Local-Build (FIX7).
+2. Execute TOCAR_TETRIS.bat. O ares.exe existente sera localizado.
+3. Aguarde a contagem de 3 segundos. Nao e necessario apertar START.
+4. Mantenha velocidade normal e janela em foco. A ROM toca uma vez e para.
+5. A tela mostra cada nota, pulso, intensidades, ACK, resposta e resultado.
+   Feche ares para repetir ou obter o resumo no console.
+
+Tambem pode carregar Silicon-Synapse-Motor-Tetris.bin no ares FIX7 iniciado
+com ARES_SYNAPSE=1, ARES_SYNAPSE_XINPUT=0, sem ARES_SYNAPSE_TRACE_ONLY.
+TESTAR_SEM_VIBRACAO.bat usa a mesma ROM no modo trace-only (controle negativo).
+Nenhum build, download, instalacao, chamada de motor direta pelo launcher.
+Configuracao isolada com o mapeamento global do Ally previamente fornecido.
+Logs incrementais em logs/motor-music-<data>/ares.log e resultado.json.
+
+Melodia tradicional Korobeiniki (dominio publico), arranjo mecanico proprio.
+37 notas, 8 compassos, 120 BPM nominal, 16 segundos mais contagem inicial.
+A ROM nativa 68000 usa TH e D0-D3 no DB9 emulado, sem acesso ao host ou audio.
+XInput recebe amplitudes (0-255 no protocolo), nao frequencia em Hz. A
+correspondencia nota/intensidade e experimental e depende dos motores do
+Ally. Nao e sintetizador musical de afinacao precisa. Cada pulso e limitado
+(185-685 ms); a ROM envia STOP final e termina. Em erro de protocolo para de
+enviar comandos; o temporizador existente do backend limita o ultimo pulso.
+
+Validacao local: modelo independente de subconjunto 68000/VDP + codigo C
+real de transporte Synapse; todos os 37 comandos e STOP corresponderam ao
+score, com resposta CRC. Testados backend desligado, indisponivel e falhas
+na primeira, intermediaria e ultima nota. Nao foi executado no ares real ou
+em hardware neste ambiente. preview_model.png e renderizacao do modelo.
+score.json contem a partitura de pulsos e todos os frames de protocolo.
+Fontes da ROM e do launcher incluidos. Nenhuma alteracao no ares FIX7.

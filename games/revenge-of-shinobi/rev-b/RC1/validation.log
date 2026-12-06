@@ -1,0 +1,12 @@
+PASS: ROM SHA, checksum, ROM end, IPS roundtrip, only 4 exact hooks in original code.
+PASS: damage 7.670454 MHz, request 160/220/240, duration CPU 56.87 ms; original ABI preserved.
+PASS: shuriken 7.670454 MHz, request 125/0/80, duration CPU 56.73 ms; original ABI preserved.
+PASS: spread 7.670454 MHz, request 220/65/160, duration CPU 56.73 ms; original ABI preserved.
+PASS: ninjitsu 7.670454 MHz, request 150/245/550, duration CPU 57.33 ms; original ABI preserved.
+PASS: damage 7.600489 MHz, request 160/220/240, duration CPU 57.39 ms; original ABI preserved.
+PASS: shuriken 7.600489 MHz, request 125/0/80, duration CPU 57.25 ms; original ABI preserved.
+PASS: spread 7.600489 MHz, request 220/65/160, duration CPU 57.25 ms; original ABI preserved.
+PASS: ninjitsu 7.600489 MHz, request 150/245/550, duration CPU 57.86 ms; original ABI preserved.
+PASS: no rumble on health unchanged or restored.
+PASS: disabled/no ACK, unsupported/IO-error replies, wrong port direction and TH low; return safely.
+LIMIT: subset instruction harness with original routine fixtures, not full game/emulator execution.

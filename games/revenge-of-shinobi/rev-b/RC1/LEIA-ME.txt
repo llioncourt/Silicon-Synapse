@@ -1,0 +1,47 @@
+SILICON SYNAPSE - THE REVENGE OF SHINOBI / RUMBLE RC1 EXPERIMENTAL
+
+Extraia na pasta principal SSYN-007B-Local-Build e execute
+JOGAR_SHINOBI_RUMBLE.bat. Usa o ares_sf FIX7 existente, slot XInput 0.
+Nenhum build, download, Lua, leitura de RAM pelo host ou chamada direta
+XInput pelo BAT. O launcher apenas abre o emulador com Synapse habilitado.
+O mapeamento global do Ally previamente fornecido esta em settings-shinobi.bml.
+Jogue normalmente: dano real na barra de vida, lancamento de shuriken
+individual, lancamento em leque e a sequencia de consumo de ninjitsu em B44E.
+A ultima e uma sequencia especifica, nao todos os tipos de ninjitsu.
+Nao foram implementados golpes de espada, aterrissagens, explosoes e chefes
+como eventos independentes. Feche o emulador para ver os logs de comandos.
+SHINOBI_TRACE_ONLY.bat usa exatamente a mesma ROM, mas sem motores fisicos.
+
+Eventos (weak/strong, duracao):
+  Dano:             160/220, 240 ms
+  Shuriken:         125/0,    80 ms
+  Leque:            220/65,  160 ms
+  Ninjitsu B44E:    150/245, 550 ms
+
+Original: SiliconVault id 5539, USA Europe Rev B, 512 KiB, CRC32 4D35EBE4.
+SHA256 d2163f1cc7a200075e1129f038a245c421688e2d62afca9934fedeffdf833cf5
+ROM expandida para 1 MiB; checksum Sega e ROM end recalculados.
+Quatro hooks de seis bytes no original; codigo adicional Motorola 68000.
+O resto do jogo e preservado byte a byte, salvo checksum e ROM end no header.
+A ROM envia frames Synapse via TH ($A10003); CRC e payload dentro da ROM.
+Sem RAM de trabalho adicional: a pilha preserva registradores/SR.
+A troca sincronizada bloqueia interrupcoes por aproximadamente 57 ms por
+comando. Pode causar engasgadas e perda de VBlank; nao e uma implementacao
+otimizada. Sem adaptador/ACK retorna sem enviar a solicitacao, mas ainda
+pode haver atraso de handshake. Use apenas como candidato de teste FIX7.
+A resposta e drenada, nao validada pelo jogo; logs do backend informam
+aceitacao/erro. Duracao dos motores limitada pelo backend existente.
+
+Validacao local: build binario, diff exato, checksum, IPS roundtrip e
+harness de subconjunto de instrucoes com o protocolo C original (NTSC/PAL).
+O harness usa fixtures nos limites das rotinas originais; NAO executa o
+jogo completo e nao substitui teste no ares. Nenhuma confirmacao de boot,
+jogabilidade, vibracao fisica ou ausencia de regressao neste ambiente.
+O ares/adapter firmware nao foi alterado. Nao ha publicacao na main.
+
+Reproducao: python build_shinobi.py <arquivo .md ou .zip da Rev B>.
+O original do Vault nao esta incluido separadamente. Para rodar o harness,
+extraia o original como base.md ao lado do script e use python test_shinobi.py
+em Linux com compilador C. Para jogar, nao precisa executar Python.
+Patch IPS independente: Shinobi-Synapse-RevB.ips, exclusivamente para o
+hash original acima. A ROM pronta acompanha o pacote.
