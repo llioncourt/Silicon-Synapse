@@ -1,0 +1,33 @@
+SILICON SENSE NATIVE / SONIC THE HEDGEHOG RC1
+=============================================
+Extraia o ZIP na pasta do projeto que ja contem o ares FIX7.
+Execute JOGAR_SONIC_SENSE.bat. Nao precisa baixar, instalar ou recompilar.
+Usa o mesmo protocolo DB9 v1 e as mesmas variaveis ARES_SYNAPSE por compatibilidade.
+ROM: Sonic The Hedgehog USA/Europe original, REV00, CRC32 F9394E97 (Vault 5769).
+
+Efeitos nativos (motor leve / forte, intensidade 0..255):
+- Perda de aneis: 255/255, 450 ms.
+- Explosao: 255/255, 550 ms.
+- Quebra de parede: 230/255, 340 ms.
+- Mola: 210/175, 170 ms.
+Os pulsos sao temporarios, use segurando firmemente o Ally.
+Os 10 pontos interceptam chamadas especificas do som do jogo no 68000;
+nao ha monitoramento externo de RAM, script de vibracao ou Lua.
+SONIC_TRACE_ONLY.bat usa o mesmo cartucho sem acionar os motores.
+Logs em logs/sonic-real.log e logs/sonic-trace.log.
+
+Validacao: modelo de instrucoes + transporte C real, todas as chamadas NTSC/PAL,
+registros/SR/pilha, efeitos sonoros e retorno original conferidos. IPS roundtrip.
+NAO testado em jogo completo nem hardware; cada transacao bloqueia a CPU por
+57-58 ms. Engasgos ou regressao de timing sao possiveis. RC experimental.
+
+GYRO: TESTAR_GYRO.bat e um diagnostico independente, NAO controle do jogo.
+Le o sensor real pelo Windows, sem instalar nada. 12 segundos; fique parado,
+incline devagar esquerda/direita, retorne ao centro. Envie os dois logs.
+O ares FIX7 ainda nao tem transporte de movimento; sera necessario um novo
+backend e protocolo rapido, depois a ROM controlara o angulo da Special Stage.
+Gyro mede velocidade angular, inclinacao usa gravidade/fusao de sensores.
+
+Reproducao: python build_sonic.py <original.md-ou-zip>
+Teste de host: python test_sonic.py <original.md-ou-zip> (requer compilador C).
+O patch IPS exige exatamente a ROM REV00 indicada no manifest.json.

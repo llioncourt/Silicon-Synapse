@@ -1,8 +1,19 @@
-# Silicon Synapse
+# Silicon Sense Native
 
 **Old hardware. New connections.** A Silicon Forge technology.
 
-Project Frankenstein is the historical prototype name. Synapse is an experimental bidirectional controller-port expansion platform for original consoles, starting with Mega Drive / Genesis and Sega CDX.
+Silicon Sense Native is the cartridge-driven extension of **Silicon Sense**. It is not a separate product. The former project name *Silicon Synapse* remains in the historical releases, Git repository path, wire protocol and FIX7 configuration for compatibility; existing ROMs and the validated Ally runtime continue to work unchanged. See [product identity and compatibility](docs/SENSE-NATIVE-IDENTITY.md).
+
+## Current releases
+
+- [Sonic the Hedgehog — Sense Native RC1](games/sonic-the-hedgehog/rev00/RC1/): original REV00, 10 native event hooks and high-intensity bounded rumble. IPS and sources only; model/transport tested, full-game play pending.
+- [The Revenge of Shinobi — Rev B RC1](games/revenge-of-shinobi/rev-b/RC1/): first commercial game modification reported working on Ally.
+- [Motor Tetris](demos/motor-tetris/): native rumble music demo, reported working on Ally.
+- [Sense Native Motion](docs/SENSE-NATIVE-MOTION.md): proposed fast sensor transport; Windows sensor diagnostic implemented, no gyro gameplay yet.
+
+## Historical milestones
+
+Project Frankenstein and Silicon Synapse are historical prototype names. The Native extension is an experimental bidirectional controller-port expansion platform for original consoles, starting with Mega Drive / Genesis and Sega CDX.
 
 - SSYN-001: pinned BlueRetro and framed protocol ([upstream](docs/UPSTREAM.md)).
 - SSYN-002: experimental TH transport ([specification](docs/MD_TRANSPORT.md)).

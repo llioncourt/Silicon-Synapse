@@ -1,0 +1,23 @@
+PASS: exact base SHA, output ROM header/checksum, IPS roundtrip, only intended hooks and header changes.
+PASS ring_loss  009D84 7.670454 MHz: motors 255/255 450ms, CPU 57.45ms, original SFX/registers/SR/stack preserved.
+PASS explosion  008E3E 7.670454 MHz: motors 255/255 550ms, CPU 57.45ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 00D26C 7.670454 MHz: motors 230/255 340ms, CPU 57.45ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 0197D4 7.670454 MHz: motors 230/255 340ms, CPU 57.45ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 019CEA 7.670454 MHz: motors 230/255 340ms, CPU 57.45ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DBCA 7.670454 MHz: motors 210/175 170ms, CPU 57.21ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DC62 7.670454 MHz: motors 210/175 170ms, CPU 57.21ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DCDE 7.670454 MHz: motors 210/175 170ms, CPU 57.21ms, original SFX/registers/SR/stack preserved.
+PASS spring     011922 7.670454 MHz: motors 210/175 170ms, CPU 57.21ms, original SFX/registers/SR/stack preserved.
+PASS spring     018FFE 7.670454 MHz: motors 210/175 170ms, CPU 57.21ms, original SFX/registers/SR/stack preserved.
+PASS ring_loss  009D84 7.600489 MHz: motors 255/255 450ms, CPU 57.98ms, original SFX/registers/SR/stack preserved.
+PASS explosion  008E3E 7.600489 MHz: motors 255/255 550ms, CPU 57.98ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 00D26C 7.600489 MHz: motors 230/255 340ms, CPU 57.98ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 0197D4 7.600489 MHz: motors 230/255 340ms, CPU 57.98ms, original SFX/registers/SR/stack preserved.
+PASS wall_smash 019CEA 7.600489 MHz: motors 230/255 340ms, CPU 57.98ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DBCA 7.600489 MHz: motors 210/175 170ms, CPU 57.74ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DC62 7.600489 MHz: motors 210/175 170ms, CPU 57.74ms, original SFX/registers/SR/stack preserved.
+PASS spring     00DCDE 7.600489 MHz: motors 210/175 170ms, CPU 57.74ms, original SFX/registers/SR/stack preserved.
+PASS spring     011922 7.600489 MHz: motors 210/175 170ms, CPU 57.74ms, original SFX/registers/SR/stack preserved.
+PASS spring     018FFE 7.600489 MHz: motors 210/175 170ms, CPU 57.74ms, original SFX/registers/SR/stack preserved.
+PASS: legacy/no ACK, unsupported/IO error, non-pad direction and TH low; original sound path preserved.
+LIMIT: instruction-subset model executes patched sites AND original 139C SFX instruction, real C transport. No full emulator or hardware execution.
